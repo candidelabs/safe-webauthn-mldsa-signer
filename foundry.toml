@@ -1,0 +1,31 @@
+[profile.default]
+src = "contracts"
+test = "test"
+script = "script"
+out = "build/out"
+cache_path = "build/cache"
+broadcast = "build/broadcast"
+libs = ["lib"]
+# The compiler settings are the ones of the ML-DSA verifier (ZKNoxHQ/ETHDILITHIUM, foundry.toml), which the tests and
+# the deployment script build from lib/ETHDILITHIUM: the gas of a verification is the one that its authors measure.
+solc = "0.8.30"
+optimizer = true
+optimizer_runs = 10000
+evm_version = "osaka"
+remappings = [
+    "forge-std/=lib/forge-std/src/",
+    "ETHDILITHIUM/=lib/ETHDILITHIUM/src/",
+    "sstore2/=lib/ETHDILITHIUM/lib/sstore2/contracts/",
+    "InterfaceVerifier/=lib/ETHDILITHIUM/lib/InterfaceVerifier/src/",
+]
+# The tests sign with the Python reference signer of the verifier (script/webauthn_mldsa.py), which they run.
+ffi = true
+fs_permissions = [{ access = "read", path = "./test/fixtures" }]
+
+[lint]
+# The contracts follow the Safe passkey module line by line where they can.
+exclude_lints = ["asm-keccak256", "unwrapped-modifier-logic", "unsafe-cheatcode"]
+ignore = ["lib/**"]
+
+[fmt]
+line_length = 140
