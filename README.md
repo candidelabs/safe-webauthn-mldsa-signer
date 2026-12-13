@@ -147,6 +147,11 @@ Relative to the passkey module: no Hardhat / TypeScript tooling, no tests throug
 bundler, and no other verifier than ML-DSA-44 (the verifier's Keccak-based variant, "ETHDilithium", is cheaper but is
 not what an authenticator signs with).
 
+## Acknowledgements
+
+- **[ETHDILITHIUM](https://github.com/ZKNoxHQ/ETHDILITHIUM)**, of ZKNOX: the ML-DSA-44 verifier, and the expanded form of the public key that it reads.
+- **The [Safe passkey module](https://github.com/safe-fndn/safe-modules/tree/main/modules/passkey)**, of Safe: the signer proxy, singleton, factory and shared signer that these contracts follow.
+
 ## License
 
 The signer contracts derive from the Safe passkey module and are `LGPL-3.0-only`. The verifier is its authors', under
